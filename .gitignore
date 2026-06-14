@@ -1,0 +1,23 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+node_modules/
+.next/
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+apps/web/src/types/api.ts
+
+# Per-user seed data and editor state
+apps/web/scripts/projects.json
+.claude/
+.idea/
+.vscode/

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "demo-saas",
+    "name": "Demo SaaS",
+    "description": "A sample consumer SaaS to show the portfolio shape.",
+    "category": "consumer-saas",
+    "tier": 1,
+    "state": "production-ready",
+    "priority": "focus",
+    "hasBilling": true,
+    "gitRemote": "https://github.com/your-org/demo-saas",
+    "stack": ["Next.js", "PostgreSQL", "Stripe"],
+    "lastCommit": "2026-01-01",
+    "targetUsers": "Solo founders evaluating PortOS",
+    "valueProp": "Worked example so the focus + decide views aren't empty on first run.",
+    "keyMetric": "Sign-ups",
+    "metricCurrent": "12",
+    "metricTarget": "100 by 2026-06-01"
+  },
+  {
+    "id": "demo-tool",
+    "name": "Demo Dev Tool",
+    "description": "A sample dev-tool entry to round out the inventory.",
+    "category": "dev-tool-saas",
+    "tier": 2,
+    "state": "beta",
+    "priority": "active",
+    "hasBilling": false,
+    "gitRemote": null,
+    "stack": ["TypeScript", "MCP SDK"],
+    "lastCommit": "2026-01-01"
+  },
+  {
+    "id": "demo-experiment",
+    "name": "Demo Experiment",
+    "description": "Throwaway prototype for the Decide view.",
+    "category": "experiment",
+    "tier": 4,
+    "state": "experiment",
+    "priority": "frozen",
+    "hasBilling": false,
+    "gitRemote": null,
+    "stack": ["Python"],
+    "lastCommit": "2025-09-01"
+  }
+]

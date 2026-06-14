@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "next build",
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/mcp/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/sync/github/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/projects/[id]/scan/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/intelligence/scan-all/route.ts": {
+      "maxDuration": 300
+    }
+  }
+}

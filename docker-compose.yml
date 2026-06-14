@@ -1,0 +1,54 @@
+name: portos
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-portos}
+      POSTGRES_USER: ${POSTGRES_USER:-portos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-portos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+  web:
+    build:
+      context: ./apps/web
+      target: production
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-portos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/${POSTGRES_DB:-portos}
+      SECRET_KEY: ${SECRET_KEY}
+      PORTOS_USERNAME: ${PORTOS_USERNAME:-admin}
+      PORTOS_PASSWORD: ${PORTOS_PASSWORD:-changeme}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      MDX_BLOG_REPO: ${MDX_BLOG_REPO:-}
+      MDX_BLOG_BRANCH: ${MDX_BLOG_BRANCH:-main}
+      MDX_BLOG_ORIGIN: ${MDX_BLOG_ORIGIN:-https://blog.example.com}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.portos.rule=Host(`portos.localhost`)"
+      - "traefik.http.routers.portos.entrypoints=web"
+      - "traefik.http.services.portos.loadbalancer.server.port=3000"
+    networks:
+      - traefik-public
+      - internal
+
+volumes:
+  postgres_data:
+    name: portos_postgres_data
+
+networks:
+  traefik-public:
+    external: true
+  internal:
+    driver: bridge

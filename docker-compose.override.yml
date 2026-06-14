@@ -1,0 +1,8 @@
+services:
+  web:
+    build:
+      target: development
+    volumes:
+      - ./apps/web/src:/app/src
+      - ./apps/web/public:/app/public
+    command: ["npm", "run", "dev"]
